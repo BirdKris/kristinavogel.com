@@ -1,23 +1,30 @@
-# Runs the website on the server behind the existing Caddy proxy; Watchtower keeps it up to date.
+# Runs the website on the server next to the other sites. The server's caddy-docker-proxy reads
+# its configuration from the "caddy…" labels below, and Watchtower installs every new image.
 #
-#   1. Put this file and a .env (see .env.example) into one folder on the server.
-#   2. If your Caddy network is not called "caddy", add CADDY_NETWORK=<name> to the .env.
+#   1. Put this file and a .env (see .env.example) into a folder of its own on the server.
+#   2. Point kristinavogel.com and www.kristinavogel.com to the server.
 #   3. docker compose up -d
 #
-# Caddy reaches the container as kristinavogel-website:4321 (see deploy/Caddyfile.example).
+# Needs the external Docker network "caddy" of the proxy (CADDY_INGRESS_NETWORKS).
+# If it has another name, set CADDY_NETWORK=<name> in the .env.
 services:
   website:
-    image: ghcr.io/birdkris/kristinavogel.com:latest
+    image: ${APP_IMAGE:-ghcr.io/birdkris/kristinavogel.com:latest}
     container_name: kristinavogel-website
     restart: unless-stopped
     env_file: .env
-    # No published ports: only Caddy (same Docker network) talks to the container.
-    expose:
-      - "4321"
     networks:
       - caddy
     labels:
-      # Watchtower pulls new "latest" images automatically (required if it runs with --label-enable).
+      # www.kristinavogel.com → this container. Caddy gets the TLS certificate itself.
+      - caddy_0=www.kristinavogel.com
+      - caddy_0.encode=zstd gzip
+      - caddy_0.reverse_proxy={{upstreams 4321}}
+      # kristinavogel.com → https://www.kristinavogel.com
+      - caddy_1=kristinavogel.com
+      - caddy_1.redir=https://www.kristinavogel.com{uri} permanent
+      - caddy_ingress_network=${CADDY_NETWORK:-caddy}
+      # Watchtower runs with --label-enable and only updates containers with this label.
       - com.centurylinklabs.watchtower.enable=true
     # The server writes nothing to disk.
     read_only: true

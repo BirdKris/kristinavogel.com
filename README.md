@@ -161,20 +161,32 @@ To build it yourself: `docker build -t kristinavogel.com .`
 
 ### Server
 
+The server runs [caddy-docker-proxy](https://github.com/lucaslorentz/caddy-docker-proxy) and Watchtower for all its sites. The website joins them through the labels in `docker-compose.yml`, so there is no Caddyfile to edit.
+
 The container listens on port 4321, runs as an unprivileged user and stores nothing.
 
-1. **Container:** copy `docker-compose.yml` to a folder on the server. Put a `.env` with the variables from [Configuration](#configuration) next to it. If your Caddy network isn't called `caddy`, add `CADDY_NETWORK=<name>` to the `.env`.
-2. **Caddy:** add the block from `deploy/Caddyfile.example` to your Caddyfile and reload Caddy. It serves `www.kristinavogel.com` and redirects `kristinavogel.com` there.
-3. **Start:** run `docker compose up -d`.
-4. **Updates:** Watchtower picks up every new `:latest` image. That happens after each merge into `main` and takes a few minutes for the build.
+1. **Container:** copy `docker-compose.yml` to a folder of its own on the server, e.g. `~/kristinavogel.com/`. Put a `.env` with the variables from [Configuration](#configuration) next to it.
+2. **DNS:** point `kristinavogel.com` and `www.kristinavogel.com` to the server (A record, and AAAA if the server has IPv6). `www` must no longer be a CNAME to another host.
+3. **Start:** run `docker compose up -d` in that folder. Caddy reads the labels, gets the TLS certificates and serves the site.
+4. **Updates:** Watchtower picks up every new `:latest` image within 5 minutes. A new image is built after each merge into `main` and takes about 3 minutes.
 
-If the package on ghcr.io is private, the server needs a login with a token that has `read:packages`, and Watchtower needs the same credentials:
+Start the container only after the DNS change. Before that, Caddy can't get the certificates and keeps retrying.
 
-```sh
-docker login ghcr.io -u <github-user>
-```
+| Label                                         | Effect                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| `caddy_0=www.kristinavogel.com`               | Caddy serves this domain and gets its certificate                       |
+| `caddy_0.reverse_proxy={{upstreams 4321}}`    | Forwards requests to the container on port 4321                         |
+| `caddy_0.encode=zstd gzip`                    | Compresses responses                                                    |
+| `caddy_1=kristinavogel.com`, `caddy_1.redir`  | Redirects `kristinavogel.com` to `https://www.kristinavogel.com`        |
+| `caddy_ingress_network`                       | The Docker network over which Caddy reaches the container               |
+| `com.centurylinklabs.watchtower.enable=true`  | Watchtower runs with `--label-enable` and updates only labelled containers |
 
-Alternatively, make the package public under GitHub → Packages → Package settings.
+Optional settings in the `.env` next to `docker-compose.yml`:
+
+- `CADDY_NETWORK`: name of the proxy's Docker network, if it isn't `caddy`.
+- `APP_IMAGE`: another image, e.g. `ghcr.io/birdkris/kristinavogel.com:develop` to try out the `develop` branch.
+
+The image on ghcr.io is public, so the server and Watchtower don't need a login to pull it.
 
 Astro trusts the proxy headers (`X-Forwarded-Proto/-Host/-For`) only for `www.kristinavogel.com` and `kristinavogel.com`. The setting is `security.allowedDomains` in `astro.config.mjs`. Add any new domain there.
 
@@ -192,8 +204,7 @@ src/
 └── styles/global.css  All styles
 public/                Fonts, images, favicon, robots.txt (copied as is)
 keystatic.config.ts    Blog editor (dev server only)
-docker-compose.yml     Container setup for the server (Caddy network, Watchtower)
-deploy/                Caddyfile example
+docker-compose.yml     Container setup for the server (Caddy labels, Watchtower)
 ```
 
 ## Open points
