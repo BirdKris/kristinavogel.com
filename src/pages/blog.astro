@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getPosts } from '../lib/blog';
+
+const posts = await getPosts();
+---
+<BaseLayout title="Blog rund um die Zukunft der Arbeit" description="Gespräche, Interviews und Gedanken rund um die Zukunft der Arbeit." path="/blog">
+  <section class="band">
+    <div class="wrap">
+      <h1>Blog</h1>
+      <p class="muted" style="margin-bottom:40px">Gespräche, Interviews und Gedanken rund um die Zukunft der Arbeit.</p>
+      {/* New articles: see README → "Adding a blog article" */}
+      <div class="grid-3">{posts.map((post) => <BlogCard post={post} />)}</div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import CoverImage from './CoverImage.astro';
+import { excerptOf, metaLine, postPath, type Post } from '../lib/blog';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const href = postPath(post);
+const { title, cover } = post.data;
+---
+<article class="card post">
+  <a href={href} tabindex="-1" aria-hidden="true"><CoverImage src={cover} alt="" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 370px" /></a>
+  <p class="meta">{metaLine(post)}</p>
+  <h2 class="card-title"><a href={href}>{title}</a></h2>
+  <p>{excerptOf(post)}</p>
+  <p><a class="more-link" href={href}>Mehr erfahren<span class="sr-only">: {title}</span> →</a></p>
+</article>

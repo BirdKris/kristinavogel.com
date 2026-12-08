@@ -1,0 +1,33 @@
+---
+import AreaIcon from './AreaIcon.astro';
+
+const areas = [
+  { id: 'stellar', name: 'Stellar Framework' },
+  { id: 'polaris', name: 'Polaris Path' },
+  { id: 'solar', name: 'Solar System' },
+] as const;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="footer-title">Kristina Vogel</p>
+      <p>Team-, Organisations- und Prozessentwicklung: für Organisationen und Teams, die ihren eigenen Weg gestalten.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/kristina-vogel/" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.6-1.58-2.6-1.59 0-1.83 1.24-1.83 2.52v4.83h-4z"/></svg></a>
+      </div>
+    </div>
+    <ul>
+      <li><a href="/ueber-mich">Über mich</a></li>
+      <li><a href="/leistungen">Leistungen</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/kontakt">Kontakt</a></li>
+    </ul>
+    <ul>
+      <li><a href="mailto:hello@kristinavogel.com?subject=Hi%20Kristina!">hello@kristinavogel.com</a></li>
+      <li><a href="/impressum">Impressum</a></li>
+      <li><a href="/datenschutz">Datenschutz</a></li>
+    </ul>
+    <nav class="footer-areas" aria-label="Meine drei Bereiche">{areas.map(({ id, name }) => <a href={`/leistungen#${id}`}><span class="symbol"><AreaIcon area={id} /></span>{name}</a>)}</nav>
+    <p class="small">© <span id="year">{new Date().getFullYear()}</span> Kristina Vogel · Düsseldorf</p>
+  </div>
+</footer>
