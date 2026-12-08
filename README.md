@@ -163,7 +163,7 @@ To build it yourself: `docker build -t kristinavogel.com .`
 
 The container listens on port 4321, runs as an unprivileged user and stores nothing.
 
-1. **Container:** copy `deploy/docker-compose.yml` to the server and set the network name of your Caddy setup in it. Put a `.env` with the variables from [Configuration](#configuration) next to it.
+1. **Container:** copy `docker-compose.yml` to a folder on the server. Put a `.env` with the variables from [Configuration](#configuration) next to it. If your Caddy network isn't called `caddy`, add `CADDY_NETWORK=<name>` to the `.env`.
 2. **Caddy:** add the block from `deploy/Caddyfile.example` to your Caddyfile and reload Caddy. It serves `www.kristinavogel.com` and redirects `kristinavogel.com` there.
 3. **Start:** run `docker compose up -d`.
 4. **Updates:** Watchtower picks up every new `:latest` image. That happens after each merge into `main` and takes a few minutes for the build.
@@ -192,7 +192,8 @@ src/
 └── styles/global.css  All styles
 public/                Fonts, images, favicon, robots.txt (copied as is)
 keystatic.config.ts    Blog editor (dev server only)
-deploy/                Examples for docker compose and Caddy
+docker-compose.yml     Container setup for the server (Caddy network, Watchtower)
+deploy/                Caddyfile example
 ```
 
 ## Open points

@@ -1,0 +1,37 @@
+# Runs the website on the server behind the existing Caddy proxy; Watchtower keeps it up to date.
+#
+#   1. Put this file and a .env (see .env.example) into one folder on the server.
+#   2. If your Caddy network is not called "caddy", add CADDY_NETWORK=<name> to the .env.
+#   3. docker compose up -d
+#
+# Caddy reaches the container as kristinavogel-website:4321 (see deploy/Caddyfile.example).
+services:
+  website:
+    image: ghcr.io/birdkris/kristinavogel.com:latest
+    container_name: kristinavogel-website
+    restart: unless-stopped
+    env_file: .env
+    # No published ports: only Caddy (same Docker network) talks to the container.
+    expose:
+      - "4321"
+    networks:
+      - caddy
+    labels:
+      # Watchtower pulls new "latest" images automatically (required if it runs with --label-enable).
+      - com.centurylinklabs.watchtower.enable=true
+    # The server writes nothing to disk.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  caddy:
+    name: ${CADDY_NETWORK:-caddy}
+    external: true
