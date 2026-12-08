@@ -6,7 +6,6 @@ dist
 .github
 .vscode
 .idea
-deploy
 .env
 .env.*
 !.env.example
