@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StaticPicture from '../components/StaticPicture.astro';
+import StarrySky from '../components/StarrySky.astro';
+import AreaIcon from '../components/AreaIcon.astro';
+---
+<BaseLayout title="Leistungen" description="Stellar Framework, Polaris Path und Solar System: drei Bereiche für sinnvolle, nachhaltige Zusammenarbeit." path="/leistungen">
+  <section class="band">
+    <div class="wrap grid-2">
+      <div>
+        <p class="label">Leistungen</p>
+        <h1>Wie wird eine Organisation zu einem Ort, an dem Menschen Sinn und Freude in ihrer Arbeit finden?</h1>
+      </div>
+      <StaticPicture name="services-stairs" alt="Kristina Vogel sitzt auf einer langen Treppe" class="small" lazy={false} />
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <h2 class="center" style="max-width:760px;margin:0 auto 40px">Fühlt ihr diese Symptome auch? Keine Sorge, damit seid ihr nicht alleine!</h2>
+      <ul class="symptoms"><li><span class="emoji" aria-hidden="true">😵‍💫</span>Erschöpfung und sinkende Motivation im Team</li><li><span class="emoji" aria-hidden="true">🔥</span>Ausfälle durch Überlastung bis hin zum Burnout</li><li><span class="emoji" aria-hidden="true">🙅‍♂️</span>Innovationskraft und Begeisterung lassen nach</li><li><span class="emoji" aria-hidden="true">🕳️</span>Veränderungsvorhaben verpuffen, ohne zu wirken</li><li><span class="emoji" aria-hidden="true">📂</span>Alle sind beschäftigt – doch die Ergebnisse bleiben aus</li><li><span class="emoji" aria-hidden="true">💸</span>Hohe Fluktuation und schwache Entscheidungen</li><li><span class="emoji" aria-hidden="true">🐌</span>Projekte kommen nur schleppend voran</li><li><span class="emoji" aria-hidden="true">🤷‍♀️</span>Das diffuse Gefühl, dass etwas nicht stimmt</li></ul>
+      <p class="source center" style="margin-top:24px"><a href="https://www.spiegel.de/karriere/arbeitnehmer-studie-deutschland-ist-frustweltmeister-a-8c46563b-b6a1-4025-9c45-00e7b5bdcb91">Quelle<span class="sr-only">: Der Spiegel</span></a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>So kann ich euch unterstützen</h2>
+      <p style="margin-bottom:40px">Mein Verständnis von Arbeit teile ich in drei Bereiche ein. Jeder davon zeigt eine andere Seite, wie ich Teams und Organisationen unterstütze und befähige. Zusammen ergeben sie ein Ganzes, wie Sterne, Planeten und Bahnen in einem kleinen Universum.</p>
+      <div class="grid-3">
+        <article class="card offer" id="stellar">
+          <div class="symbol"><AreaIcon area="stellar" /></div>
+          <h3>Stellar Framework</h3>
+          <p>Ein Rahmen, der Strukturen und Prozesse von Teams und Organisationen zukunftsfähig macht. Wir schauen gemeinsam, was euch heute bremst, und entwickeln Schritt für Schritt eine Zusammenarbeit, die zu euch passt – mit bewährten Change-Methoden, agilen Prinzipien und dem Mut, Neues auszuprobieren.</p>
+        </article>
+        <article class="card offer" id="polaris">
+          <div class="symbol"><AreaIcon area="polaris" /></div>
+          <h3>Polaris Path</h3>
+          <p>Wie ein Polarstern zur Orientierung: Ihr erarbeitet gemeinsam eure Werte und eure Vision – und macht sichtbar, wofür ihr steht und wohin ihr wollt. Mit einem systemischen Blick auf eure Organisation und kreativen Methoden aus dem Design Thinking.</p>
+        </article>
+        <article class="card offer" id="solar">
+          <div class="symbol"><AreaIcon area="solar" /></div>
+          <h3>Solar System</h3>
+          <p>Nachhaltige Zusammenarbeit und Team-Resilienz: Wie in einem Sonnensystem findet jede Person ihre Umlaufbahn – und alle halten sich gegenseitig in Balance. So bleibt euer Team auch dann stabil, wenn es um euch herum stürmisch wird.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark stars">
+    <StarrySky />
+    <div class="narrow center">
+      <h2>Wo steht ihr gerade?</h2>
+      <p style="color:#c9d0f3">Lasst uns in einem Gespräch herausfinden, welcher Bereich euch jetzt am meisten weiterbringt.</p>
+      <p><a class="btn light" href="/kontakt">Schreib mir</a></p>
+    </div>
+  </section>
+</BaseLayout>
