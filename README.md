@@ -198,7 +198,5 @@ deploy/                Caddyfile example
 
 ## Open points
 
-- **Datenschutzerklärung:** the review notes at the top of `src/pages/datenschutz.astro` list what to check before going live:
-  - Name the SMTP provider that delivers the contact form messages.
-  - Optionally, mention that the server keeps the IP address of form senders in memory for up to 15 minutes (spam protection).
-- **Contabo:** sign the data processing agreement (Auftragsverarbeitungsvertrag) with Contabo, the hosting provider named in the Datenschutzerklärung.
+- **Datenschutzerklärung:** optionally, mention that the server keeps the IP address of form senders in memory for up to 15 minutes (spam protection).
+- **Data processing agreements:** sign an Auftragsverarbeitungsvertrag with Contabo (hosting) and Open-Xchange (e-mail), the processors named in the Datenschutzerklärung.
