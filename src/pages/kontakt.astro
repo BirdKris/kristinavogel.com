@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+<BaseLayout title="Kontakt" description="Interesse an einer Zusammenarbeit? Schreib mir." path="/kontakt">
+  <section class="band light">
+    <div class="wrap grid-2" style="align-items:start">
+      <div>
+        <h1>Schreib mir</h1>
+        <p>Hast du Interesse an einer Zusammenarbeit? Fülle bitte das Formular aus und ich melde mich zeitnah bei dir.</p>
+        <p><strong>Kristina Vogel</strong><br>
+        <a href="mailto:hello@kristinavogel.com?subject=Hi%20Kristina!">hello@kristinavogel.com</a><br>
+        <a href="https://www.linkedin.com/in/kristina-vogel/">LinkedIn</a></p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

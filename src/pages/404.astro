@@ -1,0 +1,16 @@
+---
+// Shown for every unknown URL (the Node server answers with status 404).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StarrySky from '../components/StarrySky.astro';
+---
+<BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es leider nicht." path="/404" noindex>
+  <section class="band dark stars error-page">
+    <StarrySky />
+    <div class="wrap center">
+      <p class="error-code">404</p>
+      <h1>Diese Seite gibt es leider nicht</h1>
+      <p>Vielleicht hat sie sich zwischen den Sternen verirrt. Auf der Startseite findest du sicher weiter.</p>
+      <p><a class="btn light" href="/">Zur Startseite</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,37 @@
+{
+  "name": "kristinavogel.com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website of Kristina Vogel – team, organisational and process development",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "node --env-file-if-exists=.env dist/server/entry.mjs",
+    "start": "node dist/server/entry.mjs",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.15",
+    "astro": "^7.4.14",
+    "nodemailer": "^10.6.4",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/react": "^7.1.9",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9"
+  }
+}

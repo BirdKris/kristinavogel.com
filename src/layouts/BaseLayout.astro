@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  /** Page title without suffix – " — Kristina Vogel" is appended automatically. Empty = home page. */
+  title?: string;
+  description: string;
+  /** URL path of the page, e.g. "/ueber-mich" – used for canonical, og:url and the active menu item. */
+  path: string;
+  ogType?: 'website' | 'article';
+  /** Keep the page out of search engines (e.g. form response, 404). */
+  noindex?: boolean;
+}
+
+const { title, description, path, ogType = 'website', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — Kristina Vogel` : 'Kristina Vogel';
+const url = new URL(path, Astro.site).href;
+const ogImage = new URL('/img/kristina-vogel-social.jpg', Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="canonical" href={url}>
+<meta property="og:url" content={url}>
+<meta property="og:type" content={ogType}>
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Kristina Vogel">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<SiteHeader path={path} />
+<main id="content">
+<slot />
+</main>
+<SiteFooter />
+<script>
+  import '../scripts/main.js';
+</script>
+</body>
+</html>

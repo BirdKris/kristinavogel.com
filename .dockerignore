@@ -1,0 +1,17 @@
+# Only what the build needs goes into the Docker build context.
+node_modules
+dist
+.astro
+.git
+.github
+.vscode
+.idea
+deploy
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
+docker-compose.yml

@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StaticPicture from '../components/StaticPicture.astro';
+import StarrySky from '../components/StarrySky.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+<BaseLayout description="Team-, Organisations- und Prozessentwicklung in Düsseldorf: Ich unterstütze Organisationen und Teams auf ihrem eigenen Weg in eine selbst gestaltete Arbeitswelt." path="/">
+  <section class="band">
+    <div class="wrap grid-2">
+      <div>
+        <h1>Erfolg entsteht dort, wo Menschlichkeit, Mut und Weitsicht zusammenkommen.</h1>
+        <p class="muted" style="font-size:19px">Hi! 👋 🙂 Ich bin Kristina und unterstütze Organisationen und Teams dabei, ihren eigenen Weg in eine Arbeitswelt zu finden, die nicht kopiert, sondern selbst gestaltet wird.</p>
+        <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="/leistungen">Meine Leistungen</a><a class="btn light" href="/kontakt">Schreib mir</a></p>
+      </div>
+      <StaticPicture name="kristina-vogel-portrait" alt="Kristina Vogel, Team- und Organisationsentwicklung in Düsseldorf" class="square" lazy={false} />
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <h2 class="center" style="max-width:820px;margin:0 auto 48px">Erfolgreiche Teams brauchen vor allem vertrauensvolle Zusammenarbeit</h2>
+      <div class="grid-3">
+        <article class="card">
+          <StaticPicture name="humanity" alt="Eine Hand berührt einen Farn im Sonnenlicht" class="square" />
+          <h3 class="card-title">Schlüssel zum Erfolg? Menschlichkeit und Sinn</h3>
+          <p class="draft">Unternehmen, die Sinn und ethisches Handeln an erste Stelle setzen, gewinnen Glaubwürdigkeit – und schaffen langfristig Wert für Mitarbeitende, Kund*innen und die Gesellschaft.</p>
+          <p class="source"><a href="https://www.weforum.org/stories/2020/01/its-time-for-a-radical-rethink-of-corporate-purpose/" target="_blank" rel="noopener">Quelle<span class="sr-only">: World Economic Forum</span></a></p>
+        </article>
+        <article class="card">
+          <StaticPicture name="change" alt="Eine Hand hält eine Karte mit einem Farnmotiv vor echte Farne" class="square" />
+          <h3 class="card-title">90&nbsp;% der Top-Führungskräfte sehen, dass sich Veränderung beschleunigt – doch nur 42&nbsp;% fühlen sich wirklich darauf vorbereitet.</h3>
+          <p class="source"><a href="https://www.accenture.com/en/insights/pulse-of-change-september-2025" target="_blank" rel="noopener">Quelle<span class="sr-only">: Accenture Pulse of Change</span></a></p>
+        </article>
+        <article class="card">
+          <StaticPicture name="quick-success" alt="Eine Stoppuhr auf einem Laptop zwischen Pflanzen" class="square" />
+          <h3 class="card-title">Das Paradox des schnellen Erfolgs.</h3>
+          <p class="draft">Kurzfristige Erfolge sind verlockend, setzen aber die langfristige Stabilität aufs Spiel. Eine nachhaltige Kultur braucht Weitsicht und Balance.</p>
+          <p class="source"><a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/encouraging-your-people-to-take-the-long-view" target="_blank" rel="noopener">Quelle<span class="sr-only">: McKinsey</span></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap grid-2 reversed">
+      <div>
+        <h3 style="font-size:clamp(26px,3.4vw,40px)">Im Universum findet jedes Teilchen seinen Platz. Warum sollte es bei Organisationen anders sein?</h3>
+        <p><a class="btn" href="/leistungen">Zu meinen Leistungen</a></p>
+      </div>
+      <StaticPicture name="universe" alt="Kristina Vogel vor einem großen Bild des Planeten Jupiter" class="small" />
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <h2 style="margin-bottom:40px">So kann ich euch unter anderem unterstützen:</h2>
+      <div class="grid-3">
+        <article class="card white">
+          <h3 class="card-title"><strong>Arbeitskultur mit Sinn:</strong> Stabilität und Vertrauen schaffen.</h3>
+          <p class="draft">Gemeinsam gestalten wir eine Kultur, in der Menschen im Mittelpunkt stehen – mit klaren Werten und Abläufen, die Halt geben.</p>
+          <ul class="star-list"><li>Werte &amp; Leitbilder erarbeiten</li><li>Prozesse gestalten &amp; Methoden verankern</li><li>Change begleiten</li></ul>
+        </article>
+        <article class="card white">
+          <h3 class="card-title"><strong>Mutige Veränderungen gestalten:</strong> Ungewissheit als Chance nutzen.</h3>
+          <p class="draft">Mit Klarheit und Struktur navigieren wir durch unsichere Zeiten – und machen aus offenen Fragen echte Möglichkeiten.</p>
+          <ul class="star-list"><li>OKR-Prozesse aufsetzen</li><li>Visions- &amp; Strategieentwicklung</li><li>Kreative Lösungsfindung</li></ul>
+        </article>
+        <article class="card white">
+          <h3 class="card-title"><strong>Langfristig erfolgreich:</strong> Nachhaltige Arbeitskultur gestalten.</h3>
+          <p class="draft">Wir verwandeln Unsicherheit in Klarheit und befähigen Teams, auch auf Dauer stark zu bleiben.</p>
+          <ul class="star-list"><li>Team-Resilienz stärken</li><li>Workshops &amp; Trainings zur Teamstärkung</li><li>Praktische Tools für nachhaltige Dynamiken</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark stars">
+    <StarrySky />
+    <div class="wrap grid-2 quote-block">
+      <StaticPicture name="workshop-band" alt="Zwei Hände reichen sich einen gelben Haftzettel zwischen Palmblättern" class="square" />
+      <div>
+        <blockquote class="quote draft">„Das größte Geschenk, das ich von jemandem empfangen kann, ist, gesehen, gehört, verstanden und berührt zu werden. Das größte Geschenk, das ich geben kann, ist, den anderen zu sehen, zu hören, zu verstehen und zu berühren.“</blockquote>
+        <p style="color:#b9c2ee">Virginia Satir, US-amerikanische Psychotherapeutin</p>
+        <p><a class="btn light" href="/ueber-mich">Mehr über mich</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap grid-2">
+      <div>
+        <h2>Schreib mir</h2>
+        <p>Hast du Interesse an einer Zusammenarbeit? Fülle das Formular aus und ich melde mich bei dir.</p>
+        <p><strong>Ich freue mich darauf, von dir zu hören!</strong></p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

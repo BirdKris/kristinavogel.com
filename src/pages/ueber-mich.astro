@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StaticPicture from '../components/StaticPicture.astro';
+import StarrySky from '../components/StarrySky.astro';
+---
+<BaseLayout title="Über mich" description="Team-, Organisations- und Prozessentwicklung mit Hintergrund in Projektmanagement, digitaler Kommunikation und UX-Design." path="/ueber-mich">
+  <section class="band">
+    <div class="wrap grid-2">
+      <StaticPicture name="what-is-work" alt="Kristina Vogel lehnt an einer Metallwand" class="square" lazy={false} />
+      <div>
+        <p class="label">Über mich</p>
+        <h1 style="font-size:clamp(28px,3.6vw,42px)">Ich begleite Teams und Organisationen in ihrer Entwicklung und gestalte mit ihnen Prozesse, die zu ihren Menschen passen.</h1>
+        <p class="sub">Ich beschäftige mich damit, wie Erwerbsarbeit sinnvoll, erfüllend und angenehm gestaltet werden kann. Denn Arbeit sollte sich Menschen anpassen, nicht umgekehrt.</p>
+        <p class="muted">Mein Hintergrund: Projektmanagement, digitale Kommunikation und UX-Design.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band light" id="my-path">
+    <div class="wrap">
+      <div class="path-intro">
+        <StaticPicture name="universe" alt="Kristina Vogel vor einem großen Bild des Planeten Jupiter" class="square path-photo" />
+        <div class="path-column draft">
+          <h2>Was ist Arbeit?</h2>
+          <p>Auf meinem beruflichen Weg habe ich oft erlebt, wie viel Druck gerade auf Frauen lastet, sich im Job immer wieder beweisen zu müssen.</p>
+          <p>Das hat mich zu Fragen geführt, die mich bis heute begleiten: Welche Normen bestimmen eigentlich unsere Arbeit? Wer hat sie gemacht – und wem nützen sie?</p>
+        </div>
+      </div>
+      <div class="journey" style="--n:6">
+        <div class="journey-stage">
+          <div class="journey-left">
+          <div class="journey-visual" aria-hidden="true"><svg class="journey-galaxy" viewBox="0 0 400 400"><defs><radialGradient id="halo"><stop offset="0" stop-color="#f598ff" stop-opacity=".9"/><stop offset=".45" stop-color="#f598ff" stop-opacity=".28"/><stop offset="1" stop-color="#f598ff" stop-opacity="0"/></radialGradient><radialGradient id="core-glow"><stop offset="0" stop-color="#f598ff" stop-opacity=".55"/><stop offset="1" stop-color="#f598ff" stop-opacity="0"/></radialGradient><radialGradient id="disc"><stop offset="0" stop-color="#c9d3fc" stop-opacity=".55"/><stop offset=".7" stop-color="#dfe5fd" stop-opacity=".35"/><stop offset="1" stop-color="#e5e9fd" stop-opacity="0"/></radialGradient></defs><g class="g-arms"></g><g class="g-stars"></g></svg></div>
+          <a class="journey-skip" href="#after-path">Lebenslauf überspringen ↓</a>
+          </div>
+          <div class="journey-right">
+          <h3 class="journey-title">Mein Weg</h3>
+          <div class="journey-texts">
+            <article class="journey-station" data-i="0">
+              <p class="journey-time">seit 2025 · Heute</p>
+              <h3>Team-, Organisations- und Prozessentwicklung</h3>
+              <p>Nach meiner Coach-Ausbildung 2024 begleite ich Teams und Organisationen: in der Organisationsentwicklung und mit digitalen Konzepten.</p>
+              <p class="journey-value"><a href="/leistungen">So arbeite ich heute mit euch: Stellar Framework, Polaris Path und Solar System →</a></p>
+              <p class="journey-tags"><span>Organisationsentwicklung</span><span>Organisationskultur</span><span>Team Facilitation</span><span class="journey-duration">heute</span></p>
+            </article>
+            <article class="journey-station" data-i="1">
+              <p class="journey-time">2022–2026 · Ehrenamt</p>
+              <h3>Vorstand und Lead Kommunikation</h3>
+              <p>Im Vorstand eines Düsseldorfer Kulturvereins: Organisationsentwicklung und Teamführung, ehrenamtlich und ganz praktisch.</p>
+              <p class="journey-value"><strong>Was ich daraus mitbringe:</strong> Organisationsentwicklung kenne ich nicht nur von außen, sondern aus eigener Verantwortung.</p>
+              <p class="journey-tags"><span>Organisationsentwicklung</span><span>Teamführung</span><span class="journey-duration">4 Jahre</span></p>
+            </article>
+            <article class="journey-station" data-i="2">
+              <p class="journey-time">2021–2025 · UX Product Design</p>
+              <h3>Produkte aus Sicht der Menschen gestalten</h3>
+              <p>Erst angestellt in einem Software-Unternehmen, ab 2022 selbstständig: UX-Design, Workshops und Projektmanagement für unterschiedliche Auftraggeber*innen.</p>
+              <p class="journey-value"><strong>Was ich daraus mitbringe:</strong> Ich frage zuerst nach den Menschen, die mit einer Lösung arbeiten sollen, und probiere Ideen im Kleinen aus, bevor sie groß werden.</p>
+              <p class="journey-tags"><span>UX-Design</span><span>Workshop-Moderation</span><span>Projektmanagement</span><span class="journey-duration">4 Jahre</span></p>
+            </article>
+            <article class="journey-station" data-i="3">
+              <p class="journey-time">2017–2021 · Digitale Projekte</p>
+              <h3>Projektmanagement und Beratung</h3>
+              <p>Vier Jahre in einer Kommunikationsagentur: erst als Projektmanagerin für digitale Projekte, dann als Beraterin für digitale Kommunikation.</p>
+              <p class="journey-value"><strong>Was ich daraus mitbringe:</strong> Ich moderiere Workshops und bringe Projekte mit vielen Beteiligten ins Ziel.</p>
+              <p class="journey-tags"><span>Projektmanagement</span><span>Workshop-Moderation</span><span>Konzeptentwicklung</span><span class="journey-duration">4 Jahre</span></p>
+            </article>
+            <article class="journey-station" data-i="4">
+              <p class="journey-time">2014–2017 · Studium</p>
+              <h3>Kommunikations- und Multimediamanagement (B.A.)</h3>
+              <p>Bachelor an der Hochschule Düsseldorf, der Marketing und Medienkommunikation, Multimedia und Betriebswirtschaft verbindet. Meine Schwerpunkte: Website- und App-Konzeption und Projektmanagement.</p>
+              <p class="journey-value"><strong>Was ich daraus mitbringe:</strong> Ich verbinde Kommunikation, Digitales und Wirtschaft und spreche die Sprache von Marketing, IT und Geschäftsführung.</p>
+              <p class="journey-tags"><span>Marketing &amp; Medienkommunikation</span><span>Web- &amp; App-Konzeption</span><span>Betriebswirtschaft</span><span class="journey-duration">3 Jahre</span></p>
+            </article>
+            <article class="journey-station" data-i="5">
+              <p class="journey-time">2007–2014 · Gestaltung</p>
+              <h3>Wo alles anfing: Kommunikationsdesign</h3>
+              <p>Ausbildung zur staatlich geprüften Kommunikationsdesignerin in München. Anschließend als Grafikdesignerin in Dortmund und Düsseldorf tätig.</p>
+              <p class="journey-value"><strong>Was ich daraus mitbringe:</strong> Ich mache Komplexes sichtbar: Ideen, Abläufe und Ziele werden zu Bildern, die ein ganzes Team versteht.</p>
+              <p class="journey-tags"><span>Gestaltung</span><span>Konzeption</span><span>Visuelle Kommunikation</span><span class="journey-duration">7 Jahre</span></p>
+            </article>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="after-path">
+    <div class="wrap grid-2">
+      <StaticPicture name="collaboration" alt="Kristina Vogel sitzt entspannt zwischen tropischen Pflanzen" class="square" />
+      <div>
+        <h2>Zusammenarbeit beginnt mit Menschen, nicht mit Prozessen.</h2>
+        <div class="draft">
+          <p>Gute Zusammenarbeit fußt auf Vertrauen und Respekt – Prozesse kommen danach.</p>
+          <p>Teams gewinnen, wenn sie überholte Hierarchien und Gewohnheiten hinterfragen und gemeinsam neue Wege ausprobieren.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark stars">
+    <StarrySky />
+    <div class="narrow center">
+      <h3 class="draft" style="border:0;padding:0">Lust, gemeinsam etwas zu bewegen? Ich freue mich auf deine Nachricht.</h3>
+      <p><a class="btn light" href="mailto:hello@kristinavogel.com?subject=Hi%20Kristina!">Schreib mir</a></p>
+      <p style="color:#b9c2ee;font-size:15px">hello@kristinavogel.com</p>
+    </div>
+  </section>
+</BaseLayout>
