@@ -1,0 +1,28 @@
+---
+// Fallback for the contact form when JavaScript is disabled: the browser posts the form here
+// and gets a regular page with the result. With JavaScript, /api/contact is used instead.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BAD_REQUEST, clientIpOf, handleContact, readForm } from '../../lib/contact';
+
+export const prerender = false;
+
+if (Astro.request.method !== 'POST') return Astro.redirect('/kontakt', 303);
+
+const data = await readForm(Astro.request);
+const result = data ? await handleContact(data, clientIpOf(() => Astro.clientAddress)) : BAD_REQUEST;
+Astro.response.status = result.status;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<BaseLayout title="Kontakt" description="Deine Nachricht an Kristina Vogel." path="/kontakt" noindex>
+  <section class="band">
+    <div class="narrow">
+      <h1>{result.ok ? 'Danke!' : 'Nachricht nicht gesendet'}</h1>
+      <p>{result.message}</p>
+      <p style="margin-top:32px">
+        {result.ok
+          ? <a class="btn light" href="/">Zur Startseite</a>
+          : <a class="btn light" href="/kontakt">Zurück zum Formular</a>}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
